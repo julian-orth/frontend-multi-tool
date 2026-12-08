@@ -293,7 +293,7 @@ export const uiContent: Record<"en" | "de", HashGeneratorUiContent> = {
     },
     aboutTitle: "Über Hash-Generierung",
     aboutIntro:
-      "Dieses Tool generiert kryptografische Hashes mit mehreren Algorithmen gleichzeitig. Alle Berechnungen laufen lokal in Ihrem Browser über die Web Crypto API.",
+      "Dieses Tool generiert kryptografische Hashes mit mehreren Algorithmen gleichzeitig. Alle Berechnungen laufen lokal in deinem Browser über die Web Crypto API.",
     aboutList: [
       { label: "MD5:", text: "Schnell, aber kryptografisch gebrochen, nur für Prüfsummen verwenden" },
       { label: "SHA-1:", text: "Veraltet, für neue Anwendungen vermeiden" },
@@ -302,7 +302,7 @@ export const uiContent: Record<"en" | "de", HashGeneratorUiContent> = {
       { label: "HMAC:", text: "Geheimschlüssel für Nachrichtenauthentifizierung ergänzen" },
     ],
     aboutPrivacyNote:
-      "Alle Hash-Berechnungen laufen in Ihrem Browser. Es werden keine Daten an einen Server gesendet.",
+      "Alle Hash-Berechnungen laufen in deinem Browser. Es werden keine Daten an einen Server gesendet.",
     downloadFile: {
       header: "Hash-Generierungsergebnisse",
       generated: "Erzeugt",

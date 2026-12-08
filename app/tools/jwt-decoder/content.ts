@@ -469,6 +469,6 @@ export const uiContent: Record<"en" | "de", JwtDecoderUiContent> = {
       { label: "Signatur:", text: "Dient zur Überprüfung von Integrität und Authentizität des Tokens" },
     ],
     aboutPrivacyNote:
-      "⚠️ Hinweis: Dieses Tool dekodiert und zeigt nur JWT-Inhalte an. Es werden weder Signaturen überprüft noch Token validiert. Aus Datenschutzgründen erfolgt die gesamte Verarbeitung in Ihrem Browser.",
+      "⚠️ Hinweis: Dieses Tool dekodiert JWT-Inhalte nur und zeigt sie an. Signaturen werden nicht geprüft und Tokens nicht validiert. Aus Datenschutzgründen läuft alles in deinem Browser.",
   },
 };
