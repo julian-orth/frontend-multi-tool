@@ -239,7 +239,7 @@ export const uiContent: Record<"en" | "de", TimestampConverterUiContent> = {
     convertButton: "Umwandeln",
     clearButtonAriaLabel: "Eingabe leeren",
     useCurrentTime: "Aktuelle Zeit verwenden",
-    loadSample: "Probe laden",
+    loadSample: "Beispiel laden",
     quickDates: {
       weekAgo: "Vor 1 Woche",
       yesterday: "Gestern",

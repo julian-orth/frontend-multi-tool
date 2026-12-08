@@ -184,7 +184,7 @@ export const uiContent: Record<"en" | "de", JsonFormatterUiContent> = {
     clearButtonAriaLabel: "Eingabe leeren",
     loadFromFileLabel: "Aus Datei laden",
     loadFromUrlLabel: "Aus URL laden",
-    loadSampleLabel: "Probe laden",
+    loadSampleLabel: "Beispiel laden",
     urlPlaceholder: "JSON-URL eingeben (z. B. https://api.example.com/data.json)",
     loadButton: "Laden",
     loadingButton: "Wird geladen...",

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import PrimaryButton from "@/components/primary-button";
 import { Checkbox } from "@/components/checkbox";
+import { useLocale } from "@/lib/contexts/locale-context";
 import {
   testRegex,
   highlightMatches,
@@ -23,7 +24,19 @@ import {
   type Match,
 } from "./utils";
 
+function matchSummary(count: number, locale: string): string {
+  if (locale === "de") {
+    return count === 0
+      ? "Keine Treffer gefunden"
+      : `${count} Treffer gefunden`;
+  }
+  return count === 0
+    ? "No matches found"
+    : `Found ${count} match${count !== 1 ? "es" : ""}`;
+}
+
 export function RegexTesterUI() {
+  const { locale } = useLocale();
   const [pattern, setPattern] = useState("");
   const [testString, setTestString] = useState("");
   const [flags, setFlags] = useState<RegexFlags>({
@@ -316,9 +329,7 @@ export function RegexTesterUI() {
           />
           <div className="flex-1">
             <p className="font-medium text-green-800 dark:text-green-200">
-              {result.matchCount === 0
-                ? "No matches found"
-                : `Found ${result.matchCount} match${result.matchCount !== 1 ? "es" : ""}`}
+              {matchSummary(result.matchCount, locale)}
             </p>
           </div>
         </div>

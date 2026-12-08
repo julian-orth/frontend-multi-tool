@@ -248,7 +248,7 @@ export const uiContent: Record<"en" | "de", HashGeneratorUiContent> = {
     generatingButton: "Wird erzeugt...",
     clearButtonAriaLabel: "Eingabe leeren",
     loadFromFileLabel: "Aus Datei laden",
-    loadSampleLabel: "Probe laden",
+    loadSampleLabel: "Beispiel laden",
     maxFileSize: "Maximale Dateigröße: 10 MB",
     errors: {
       emptyInput: "Bitte Text zum Hashen eingeben",
