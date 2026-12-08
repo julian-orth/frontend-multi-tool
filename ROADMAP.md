@@ -1,54 +1,33 @@
-# Frontend Toolkit – Solo Dev Roadmap
+# Frontend Multitool – Roadmap
 
 ## Context
 
 - **Solo project:** Developed and maintained by a single person.
-- **Private GitHub:** Repository is private; no public collaboration.
-- **Goal:** Focus on core functionality, polish, and go-live. No team or community features for now.
+- **Open source:** The code is public on GitHub; the app runs at [frontend-multi-tool.vercel.app](https://frontend-multi-tool.vercel.app/).
+- **Principles:** No backend, no tracking, no cookies beyond the locale preference. Privacy, speed and UX first.
 
-## Go-Live Priorities
+## Shipped
 
-- Complete all planned tool implementations
-- Polish UI/UX and ensure accessibility (a11y, focus states, color contrast)
-- Test on all major browsers/devices
-- Add and validate SEO metadata (title, description, Open Graph, Twitter Card)
-- Ensure sitemap and robots.txt are correct
-- Add favicon, manifest, and basic PWA support
-- Final self-review for bugs, performance, and accessibility
-- Deploy to production (Vercel/Netlify)
+- 15 client-side tools (JSON, UUID, encoding, regex, color, gradients, palettes, timestamps, text diff, JWT, hashes, passwords, Markdown, CSS minifier, QR codes)
+- German/English with locale-prefixed routes
+- Tool search on the homepage, favorites, dark mode
+- SEO metadata, Open Graph image, sitemap and robots.txt
+- Accessibility pass (focus states, contrast, keyboard navigation)
+- Tool registry with a validator and a generator script for new tools
 
-## After Go-Live (Solo Maintenance)
+## Next
 
-- Add more tools (see backlog)
-- Add more i18n/locales
-- Add settings page (tool config, theme, etc)
-- Add keyboard shortcuts
-- Add tool search/filter
-- Add onboarding/tour
+- Translate the remaining machine-translated German help texts by hand
+- Keyboard shortcuts
+- Settings page (tool defaults, theme)
 
-## Stretch Goals
+## Backlog
 
-- Tool state sync (localStorage, IndexedDB)
-- Export/import tool configs
-- Community tool suggestions (if repo goes public)
-- Analytics (local, opt-in, privacy-first)
-
-## Tool Ideas / Backlog
-
-- CSS minifier/beautifier
 - HTML minifier/beautifier
 - SVG optimizer
-- Color palette generator
-- Markdown previewer
 - Unit converter
-- QR code generator/reader
-- Image base64 encoder/decoder
+- QR code reader
+- Image to Base64 encoder
 - JWT encoder
 - Regex explainer
-
-## Notes
-
-- All code is private on GitHub (for now)
-- No backend, no tracking, no cookies
-- Focus on privacy, speed, and UX
-- Solo project: all features and fixes are self-driven
+- Tool state sync (localStorage, IndexedDB) and config export/import
