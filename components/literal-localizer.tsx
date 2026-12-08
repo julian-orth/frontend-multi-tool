@@ -13,8 +13,13 @@ const enLiterals = enLiteralsRaw as LiteralMap;
 const TRANSLATABLE_ATTRS = ["placeholder", "title", "aria-label", "alt"];
 const HTML_ENTITY_PATTERN =
   /&(?:amp|lt|gt|quot|apos|nbsp|copy|reg|trade|euro|#\d+|#x[0-9a-f]+);/gi;
-const originalText = new WeakMap<Text, string>();
-const originalAttributes = new WeakMap<Element, Map<string, string>>();
+// For every node the localizer rewrote: the source text and the translation
+// it wrote. React may later change the same node (e.g. a status line going
+// from "No matches found" to "Found 3 matches"); a restore must then leave the
+// new text alone instead of reverting it to the stale source.
+type Rewrite = { original: string; translated: string };
+const originalText = new WeakMap<Text, Rewrite>();
+const originalAttributes = new WeakMap<Element, Map<string, Rewrite>>();
 
 export function decodeHtml(value: string): string {
   if (!value) return "";
@@ -112,8 +117,9 @@ function translateTextNodes(root: Node, map: Map<string, string>) {
     const translated = map.get(normalized);
     if (!translated || translated === normalized) continue;
 
-    if (!originalText.has(node)) originalText.set(node, original);
-    node.textContent = preserveEdgeWhitespace(original, translated);
+    const written = preserveEdgeWhitespace(original, translated);
+    originalText.set(node, { original, translated: written });
+    node.textContent = written;
   }
 }
 
@@ -132,12 +138,11 @@ function translateAttributes(root: Element, map: Map<string, string>) {
       if (!translated || translated === normalized) continue;
 
       const originals =
-        originalAttributes.get(element) ?? new Map<string, string>();
-      if (!originals.has(attr)) {
-        originals.set(attr, current);
-        originalAttributes.set(element, originals);
-      }
-      element.setAttribute(attr, preserveEdgeWhitespace(current, translated));
+        originalAttributes.get(element) ?? new Map<string, Rewrite>();
+      const written = preserveEdgeWhitespace(current, translated);
+      originals.set(attr, { original: current, translated: written });
+      originalAttributes.set(element, originals);
+      element.setAttribute(attr, written);
     }
   }
 }
@@ -147,8 +152,13 @@ function restoreOriginalValues(root: Element) {
 
   while (walker.nextNode()) {
     const node = walker.currentNode as Text;
-    const original = originalText.get(node);
-    if (original !== undefined) node.textContent = original;
+    const rewrite = originalText.get(node);
+    if (!rewrite) continue;
+    originalText.delete(node);
+    // Only undo our own translation; text changed since then is newer.
+    if (node.textContent === rewrite.translated) {
+      node.textContent = rewrite.original;
+    }
   }
 
   const selector = TRANSLATABLE_ATTRS.map((attr) => `[${attr}]`).join(",");
@@ -160,8 +170,11 @@ function restoreOriginalValues(root: Element) {
     const originals = originalAttributes.get(element);
     if (!originals) continue;
 
-    for (const [attr, original] of originals) {
-      element.setAttribute(attr, original);
+    originalAttributes.delete(element);
+    for (const [attr, rewrite] of originals) {
+      if (element.getAttribute(attr) === rewrite.translated) {
+        element.setAttribute(attr, rewrite.original);
+      }
     }
   }
 }

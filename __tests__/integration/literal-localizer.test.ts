@@ -18,4 +18,32 @@ describe("literal localizer HTML decoding", () => {
     localizeRoot(root, new Map());
     expect(root.textContent).toBe("Werkzeug suchen");
   });
+
+  it("keeps text that changed after it was translated", () => {
+    const root = document.createElement("div");
+    const status = document.createElement("p");
+    status.textContent = "No matches found";
+    root.append(status);
+    const lookup = new Map([
+      ["No matches found", "Keine Treffer gefunden"],
+      ["Placeholder", "Platzhalter"],
+    ]);
+
+    localizeRoot(root, lookup);
+    expect(status.textContent).toBe("Keine Treffer gefunden");
+
+    // React updates the same text node in place.
+    status.firstChild!.textContent = "Found 3 matches";
+    localizeRoot(root, lookup);
+    expect(status.textContent).toBe("Found 3 matches");
+
+    const input = document.createElement("input");
+    input.setAttribute("placeholder", "Placeholder");
+    root.append(input);
+    localizeRoot(root, lookup);
+    expect(input.getAttribute("placeholder")).toBe("Platzhalter");
+    input.setAttribute("placeholder", "Something else");
+    localizeRoot(root, lookup);
+    expect(input.getAttribute("placeholder")).toBe("Something else");
+  });
 });
